@@ -1,3 +1,10 @@
+"""
+StockTradingEnv0 - 完全自定义股票交易环境
+
+本环境不依赖任何第三方交易环境库，所有交易逻辑、状态空间、奖励函数等均手动实现。
+适合需要高度定制化的场景，灵活性最高，但代码量较大，维护成本较高。
+"""
+
 import random
 import gymnasium as gym
 from gymnasium import spaces

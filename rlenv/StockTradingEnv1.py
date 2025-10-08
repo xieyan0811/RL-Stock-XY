@@ -1,3 +1,10 @@
+"""
+StockTradingEnv1 - 基于 gym_anytrading 的股票交易环境
+
+本环境基于 gym_anytrading 实现，只重写了必要部分（如 _process_data），
+大部分功能直接复用 gym_anytrading 的默认实现，代码简洁，适合快速实验和原型开发。
+"""
+
 import random
 import numpy as np
 import pandas as pd
