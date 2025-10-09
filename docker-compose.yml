@@ -1,0 +1,32 @@
+version: '3.8'
+
+services:
+  stock-rl:
+    image: stock-rl:gpu
+    container_name: stock-rl-gpu
+    environment:
+      - LC_ALL=zh_CN.UTF-8
+      - LANGUAGE=zh_CN.UTF-8
+      - LANG=zh_CN.UTF-8
+      - PYTHONPATH=/app
+      - PYTHONUNBUFFERED=1
+    volumes:
+      - /exports:/exports
+      - .:/app
+    ports:
+      - "8888:8888"  # Jupyter (如果需要)
+    stdin_open: true
+    tty: true
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    # 如果您的系统支持 nvidia-docker
+    runtime: nvidia
+    
+networks:
+  default:
+    driver: bridge

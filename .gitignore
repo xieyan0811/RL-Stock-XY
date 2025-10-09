@@ -13,3 +13,6 @@ log
 
 ## 所有数据文件
 *.csv
+
+# vscode
+.vscode/
