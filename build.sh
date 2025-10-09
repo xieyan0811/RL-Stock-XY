@@ -5,9 +5,9 @@ echo "========================"
 
 # 设置代理参数
 PROXY_ARGS=""
-[ -n "$HTTP_PROXY" ] && PROXY_ARGS="$PROXY_ARGS --build-arg HTTP_PROXY=$HTTP_PROXY"
-[ -n "$HTTPS_PROXY" ] && PROXY_ARGS="$PROXY_ARGS --build-arg HTTPS_PROXY=$HTTPS_PROXY"
-[ -n "$NO_PROXY" ] && PROXY_ARGS="$PROXY_ARGS --build-arg NO_PROXY=$NO_PROXY"
+[ -n "$HTTP_PROXY" ] && PROXY_ARGS="$PROXY_ARGS --build-arg HTTP_PROXY=$HTTP_PROXY --build-arg http_proxy=$HTTP_PROXY"
+[ -n "$HTTPS_PROXY" ] && PROXY_ARGS="$PROXY_ARGS --build-arg HTTPS_PROXY=$HTTPS_PROXY --build-arg https_proxy=$HTTPS_PROXY"
+[ -n "$NO_PROXY" ] && PROXY_ARGS="$PROXY_ARGS --build-arg NO_PROXY=$NO_PROXY --build-arg no_proxy=$NO_PROXY"
 
 echo "请选择硬件支持类型:"
 echo "1) GPU 版本 (CUDA)"

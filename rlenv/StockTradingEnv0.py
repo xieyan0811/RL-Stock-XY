@@ -34,11 +34,11 @@ class StockTradingEnv(gym.Env):
 
         # 动作空间：买入、卖出、持有等操作，action[0]为操作类型，action[1]为操作比例
         self.action_space = spaces.Box(
-            low=np.array([0, 0]), high=np.array([3, 1]), dtype=np.float16)
+            low=np.array([0, 0]), high=np.array([3, 1]), dtype=np.float32)
 
         # 状态空间：包含价格、持仓、资金等19个特征
         self.observation_space = spaces.Box(
-            low=0, high=1, shape=(19,), dtype=np.float16)
+            low=0, high=1, shape=(19,), dtype=np.float32)
 
     def _next_observation(self):
         # 获取当前时间步的状态特征，确保数值稳定性

@@ -16,3 +16,10 @@ log
 
 # vscode
 .vscode/
+
+# mine
+docker-compose.xy.yml
+
+# python
+*.pyc
+__pycache__/

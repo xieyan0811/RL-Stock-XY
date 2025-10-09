@@ -1,16 +1,6 @@
 # 基于 PyTorch CUDA 镜像
 FROM pytorch/pytorch:2.1.0-cuda11.8-cudnn8-runtime
 
-# 接受代理参数
-ARG HTTP_PROXY
-ARG HTTPS_PROXY
-ARG NO_PROXY
-
-# 设置代理环境变量（如果提供了代理参数）
-ENV HTTP_PROXY=${HTTP_PROXY}
-ENV HTTPS_PROXY=${HTTPS_PROXY}
-ENV NO_PROXY=${NO_PROXY}
-
 # 设置工作目录
 WORKDIR /app
 
