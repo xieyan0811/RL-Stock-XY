@@ -16,6 +16,7 @@ log
 
 # vscode
 .vscode/
+.venv/
 
 # mine
 docker-compose.xy.yml
