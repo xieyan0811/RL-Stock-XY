@@ -1,0 +1,30 @@
+version: '3.8'
+
+services:
+  stock-rl:
+    image: stock-rl:gpu
+    container_name: stock-rl-gpu
+    environment:
+      - PYTHONPATH=/app
+      - PYTHONUNBUFFERED=1
+    volumes:
+      - /exports:/exports
+      - .:/app
+    ports:
+      - "8888:8888"
+    stdin_open: true
+    tty: true
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    # 如果您的系统支持 nvidia-docker
+    runtime: nvidia
+    command: bash
+    
+networks:
+  default:
+    driver: bridge

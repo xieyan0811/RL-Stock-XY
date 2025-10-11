@@ -1,3 +1,10 @@
+"""
+StockTradingEnv0 - 完全自定义股票交易环境
+
+本环境不依赖任何第三方交易环境库，所有交易逻辑、状态空间、奖励函数等均手动实现。
+适合需要高度定制化的场景，灵活性最高，但代码量较大，维护成本较高。
+"""
+
 import random
 import gymnasium as gym
 from gymnasium import spaces
@@ -9,12 +16,11 @@ MAX_NUM_SHARES = 2147483647
 MAX_SHARE_PRICE = 5000
 MAX_VOLUME = 1000e8
 MAX_AMOUNT = 3e10
+INITIAL_ACCOUNT_BALANCE = 100000
+
 MAX_OPEN_POSITIONS = 5
 MAX_STEPS = 20000
 MAX_DAY_CHANGE = 1
-
-INITIAL_ACCOUNT_BALANCE = 100000
-
 
 class StockTradingEnv(gym.Env):
     """股票交易环境，适用于强化学习训练"""
@@ -28,11 +34,11 @@ class StockTradingEnv(gym.Env):
 
         # 动作空间：买入、卖出、持有等操作，action[0]为操作类型，action[1]为操作比例
         self.action_space = spaces.Box(
-            low=np.array([0, 0]), high=np.array([3, 1]), dtype=np.float16)
+            low=np.array([0, 0]), high=np.array([3, 1]), dtype=np.float32)
 
         # 状态空间：包含价格、持仓、资金等19个特征
         self.observation_space = spaces.Box(
-            low=0, high=1, shape=(19,), dtype=np.float16)
+            low=0, high=1, shape=(19,), dtype=np.float32)
 
     def _next_observation(self):
         # 获取当前时间步的状态特征，确保数值稳定性

@@ -3,7 +3,7 @@ import os
 import argparse
 
 
-OUTPUT = './stockdata'
+OUTPUT = '/app/data/stockdata/'
 
 
 def mkdir(directory):
@@ -69,7 +69,7 @@ if __name__ == '__main__':
     parser.add_argument('--stock_code', type=str, default=None, help='指定股票代码，如 sh.600036')
     parser.add_argument('--date_start', type=str, default='1990-01-01', help='开始日期')
     parser.add_argument('--date_end', type=str, default='2025-09-05', help='结束日期') # 注意必须为开盘日
-    parser.add_argument('--output_dir', type=str, default='./stockdata/train', help='输出目录')
+    parser.add_argument('--output_dir', type=str, default='./stockdata', help='输出目录')
     args = parser.parse_args()
 
     mkdir(args.output_dir)
